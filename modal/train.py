@@ -154,6 +154,7 @@ grpo_image = (
         f' && uv pip install --python {VLLM_PY} --no-deps "nvidia-nccl-cu13==$NCCL_V"'
         f" && {VLLM_PY} /opt/halo-docker/nccl_pin.py /opt/halo-docker/uv.lock --verify",
         f"test -f {VLLM_ENV['VLLM_NCCL_SO_PATH']}",
+        # NCCL shim as in Halo's Dockerfile.vllm (Halo License, see README "License").
         "mkdir -p /opt/nccl_compat/halo/weight_sync/transport"
         " && touch /opt/nccl_compat/halo/__init__.py /opt/nccl_compat/halo/weight_sync/__init__.py"
         " /opt/nccl_compat/halo/weight_sync/transport/__init__.py"

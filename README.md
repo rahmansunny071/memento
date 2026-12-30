@@ -46,6 +46,13 @@ The `data` extra installs [convomem-arena](https://github.com/rahmansunny071/con
 - **The gated test conversations are not here,** and neither is the code that built them. Request access on the test set's page.
 - **Comments cite DECISIONS and WHAT_BROKE entries.** Both logs are in [docs/](docs/): every choice with its options, reasons and cost, and every failure with its cause, fix and lesson, from the first Memento through v2.
 
+## License
+
+- **Memento's own code, configs and docs** are under the [Apache License 2.0](LICENSE).
+- **`splits/`** lists ConvoMem conversation and question ids. Those ids come from [ConvoMem](https://huggingface.co/datasets/Salesforce/ConvoMem), so the split files follow its [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) license. The data the builders produce from ConvoMem is under the same terms.
+- **[Halo](https://github.com/whitecircle/halo)** is a dependency, not part of this repo. Training runs install it and use it under its own Halo License: Apache 2.0 with supplemental terms. The few NCCL shim lines in `modal/train.py` follow Halo's `Dockerfile.vllm` and stay under the Halo License.
+- **[convomem-arena](https://github.com/rahmansunny071/convomem-arena)** is a dependency under the MIT License.
+
 ## Credits
 
 - **[ConvoMem](https://huggingface.co/datasets/Salesforce/ConvoMem)** by Salesforce AI Research ([paper](https://arxiv.org/abs/2511.10523)) supplies the conversations, personas and questions that every Memento episode is built on.
