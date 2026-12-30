@@ -1,0 +1,53 @@
+[project]
+name = "memento"
+version = "0.1.0"
+description = "Memento: memory tools, data generation, rewards, evals and training recipes for memory agents"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "pydantic>=2.6,<3",
+    "openai>=1.44,<3",
+]
+
+[project.optional-dependencies]
+data = ["convomem-arena @ git+https://github.com/rahmansunny071/convomem-arena@4c40c89", "datasketch>=1.6,<2"]
+dev = ["pytest>=8"]
+# search embeddings (memory_agent.lookup_embed)
+lookup = ["model2vec>=0.6,<0.13", "numpy>=1.26"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["memory_agent"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff.lint.per-file-ignores]
+# Long lines kept as written in the released code.
+"budget.py" = ["E501"]
+"tests/test_external.py" = ["E501"]
+"eval.py" = ["E501"]
+"hfjobs/launch.py" = ["E501"]
+"memory_agent/agents.py" = ["E501"]
+"memory_agent/data/items.py" = ["E501"]
+"memory_agent/data/wording.py" = ["E501"]
+"memory_agent/judge.py" = ["E501"]
+"memory_agent/lookup.py" = ["E501"]
+"modal/train.py" = ["E501"]
+"sft/v3/*.py" = ["E501"]
+"sft/v4/build.py" = ["E501"]
+"sft/v5/build.py" = ["E501"]
+"tests/test_hfjobs_launch.py" = ["E501"]
