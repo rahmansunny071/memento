@@ -27,7 +27,7 @@ New versions are tried in a private testbed first. How a version gets here, and 
 | `guardrails/` | Contamination and data-quality audits, IFEval, and the general-skills regression suite |
 | `hfjobs/`, `modal/` | Launchers for Hugging Face Jobs and Modal, with spend caps (`budget.py`) |
 | `splits/`, `fixtures/` | The frozen ConvoMem dev and test split manifests behind Memento's evaluation data, built with [convomem-arena](https://github.com/rahmansunny071/convomem-arena) 0.1.4, and synthetic test fixtures |
-| `docs/` | The decision and failure logs for both releases, and how to read them |
+| `docs/` | The decision and failure logs for both releases, how to read them, and the [lessons learned](docs/lessons-learned/memento.md) |
 
 ## Setup
 

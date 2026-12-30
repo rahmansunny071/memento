@@ -5,6 +5,7 @@ They are published as written at the time, with the costs, caps and mistakes lef
 
 - [DECISIONS.md](DECISIONS.md): every infrastructure and method choice, with its constraints, options, reasons and outcome.
 - [WHAT_BROKE.md](WHAT_BROKE.md): every failure, gap and success worth repeating, with its cause, how it was caught, the fix, the cost and the lesson.
+- [lessons-learned/memento.md](lessons-learned/memento.md): what both releases taught us about data generation, distillation, SFT and RL.
 
 Comments in the code cite entries as `DECISIONS 78` or `WHAT_BROKE Evaluation 33` (section, then number).
 
