@@ -32,3 +32,5 @@ python hfjobs/launch.py grpo --flavor h200 --hours 5 --bucket hf://buckets/<you>
 ## Results
 
 Judged MemScore **72.4 ± 0.2** on the test split of [convomem-memops](https://huggingface.co/datasets/Sajjadur/convomem-memops) (300 episodes, 3 seeds, temperature 0, search `v2`, prompt `v2`), against 39.6 for the base model. The judge there read only the last line of each reply.
+
+On two outside memory benchmarks it never trained on, scored once with the same harness and judge: LongMemEval-100 **38.0** (base 22.0) and LoCoMo answerable questions **29.9** (base 21.0). It answers more often, so it loses 20 points on LoCoMo's unanswerable questions (64.3 against 84.1), and forgetting barely carries over. Full table, cost and notes: [DECISIONS S91](../../docs/DECISIONS.md) and [WHAT_BROKE Training S44–S45](../../docs/WHAT_BROKE.md).

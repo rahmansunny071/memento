@@ -834,6 +834,23 @@ How the infra and problem-solving choices were made is in [DECISIONS.md](DECISIO
   (116f17f8).
 - **Lesson:** don't drop hard-to-grade data by default; put a cheap filter in front of a capped judge.
 
+### S44. The Memento outside-set run died on an I/O error from the HF bucket mount, and L40S jobs never started
+
+- **Date / stage:** Dec 7, competition submission prep, the paid outside-set run of base and Memento on HF Jobs (DECISIONS S91).
+- **Symptom:** (1) the first two jobs on `l40sx1` sat in SCHEDULING for over 20 minutes, twice; the user asked to move to `a100-large`. Both got a GPU in about 4 minutes. (2) On the A100, Memento finished both LongMemEval files, then `eval.py` raised `OSError: [Errno 5] Input/output error` at its per-episode append to `partial.jsonl` in the first LoCoMo minute (job ERROR after 57 min, no `result.json`). Base, same code, finished all four files.
+- **Root cause:** `--out` pointed at the bucket mount (`/outputs`). The eval opens and appends to one file per finished episode, and LoCoMo's 32 workers finish many episodes at once. The bucket's FUSE mount failed one of those appends. L40S: queueing on HF's side, not ours.
+- **How caught:** the done-watcher saw ERROR; the traceback was in `run.log`, synced from the bucket.
+- **Fix:** the competition's suite wrapper (not in this repo) wrote to `/tmp/ext-evals/<name>` on the job's disk, copied to the bucket every 5 minutes and once at the end. Memento was rerun. `hfjobs/launch.py eval` here gives each file its own folder with `--resume`, so a failed append loses at most the episodes since the last one.
+- **Cost / time lost:** about $2.40 of A100 time (the failed run) and about 1 h; L40S cancels cost $0.
+- **Lesson:** never point a writer that appends often at a bucket mount. Write locally and copy out. Also, pick `a100-large` when L40S queues for more than 10 minutes.
+
+### S45. Checked: on the outside sets, most of Memento's misses have the answer's words in its notes
+
+- **Date / stage:** Dec 8, after the A100 outside-set run (DECISIONS S91); the user asked whether more SFT on Memento would lift LongMemEval and LoCoMo.
+- **Result:** a rough check: is 60% or more of the reference answer's content words anywhere in the final store? LongMemEval-100: Memento fails 62 probes, 47 of them with the words in the store and 15 never stored (base: 54 / 24). LoCoMo cat 1-4: Memento fails 1,078, 577 in the store and 501 never stored (base: 708 / 507). Memento saves about 188 notes per LongMemEval episode (mostly off-topic haystack chat) and searches 2.4 times.
+- **Reading:** about half the misses are at lookup or answering, not saving. With that many notes, a word match overstates "in store", so this is an upper bound. The weakest types (temporal 20, multi-session 21, preference 0) need reasoning over several notes, which SFT imitation did not teach in-domain either (Training 25).
+- **Lesson:** split outside misses into not saved, not found and found-but-wrong (judge-labelled) before paying for more training.
+
 ## Evaluation
 
 ### 40. The three-arm dev run hit its time limit with two of three seeds done

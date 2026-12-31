@@ -1876,3 +1876,22 @@ NOTES.md (plan v1), PLAN.md and its decisions log, EXECUTION.md, LANES.md and th
 - **Change (Dec 30, 11:55 AM PT, user: "starting v2 we do not need Team lead ... since it's not a competition"):** the team lead line is removed from
   the four v2 pages and left out from v2 on. The first version's pages stay as submitted.
 
+
+# Entries from the competition submission (Dec 7–8)
+
+These were logged on the competition's submission branch, where entry numbers from 85 up clash with the ones above. They keep their number with an S in front.
+
+## S91. Outside-set scores of base and memento: HF Jobs a100-large, judge on, results written locally (Dec 7)
+- **Decided by:** the user ("run the paid external eval of base and memento on HF Jobs, so no cap needed"; then "please move to a100").
+- **Constraints:** HF budget guard (80% of $150); the suite takes about 51 min per model; the competition's harness (lookup v2, prompt v2, vLLM in Halo's image) must be the one scored.
+- **Options:** (a) `l40sx1` at $1.80/h; (b) `a100-large` at $2.50/h; (c) Modal.
+- **Choice:** (a) first, then (b) after L40S queued for over 20 minutes twice. One job per model, outside-set suite with the OpenRouter judge on, data from `<bucket>/ext-data/v1` (the same files as [memento-external-evals](https://huggingface.co/datasets/Sajjadur/memento-external-evals)). After WHAT_BROKE Training S44, results go to the job's own disk and are copied to the bucket.
+- **Outcome:** [memento-train](https://huggingface.co/datasets/Sajjadur/memento-train), [convomem-memops](https://huggingface.co/datasets/Sajjadur/convomem-memops) and [memento-external-evals](https://huggingface.co/datasets/Sajjadur/memento-external-evals) were created and uploaded (private then, public since Dec 13).
+
+  | | LongMemEval-100 | LoCoMo cat 1–4 (F1) | LoCoMo adversarial | Forget (LongMemEval / LoCoMo) |
+  |---|---|---|---|---|
+  | Base Qwen3-4B-Instruct-2507 | 22.0 | 21.0 (19.2) | 84.1 | 0.0 / 0.0 |
+  | Memento | 38.0 | 29.9 (25.8) | 64.3 | 10.0 / 1.9 |
+
+  Memento recalls more outside its training data but answers more often, losing 20 points on adversarial (unanswerable) questions, and its forgetting barely carries over. Base took 51 min, Memento 55 min.
+- **Spend:** HF $7.09 by runtime (base 53 min; Memento 57 min that failed, see WHAT_BROKE Training S44; Memento rerun 60 min), booked at the caps ($11.25) and reconciled. Two `l40sx1` launches were cancelled while queued ($0). OpenRouter judge about $0.03 (713 + 951 calls plus the failed run). About 55 min of A100 per model per seed, about $2.30.

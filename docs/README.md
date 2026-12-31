@@ -16,6 +16,7 @@ Comments in the code cite entries as `DECISIONS 78` or `WHAT_BROKE Evaluation 33
 - **Gaps in the numbering are expected.** Entries about the demo app, the on-device builds, two side studies (weight editing and interpretability) and the agents' own working setup were left out. Numbers were kept as they were, so the citations in the code still match.
 - **Some files named in the logs are not here,** such as PLAN.md, LANES.md, RESOURCE_ALLOCATION.md and `reports/`. They stayed in the private working repo. `#NN` numbers are issues in its private tracker.
 - **Bucket paths** are shown as `<bucket>`.
+- **Entries numbered S…** (DECISIONS S91, WHAT_BROKE Training S44 and S45) come from the competition's submission branch, which numbered them in a range that clashes with the rest. They hold the first Memento's LongMemEval and LoCoMo scores.
 
 ## Internal names
 
